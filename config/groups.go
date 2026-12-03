@@ -26,6 +26,7 @@ const (
 	groupFirewall   = "firewall"
 	groupGameServer = "gameserver"
 	groupIAM        = "iam"
+	groupRegistrar  = "registrar"
 )
 
 // groupKind is the Kubernetes API group (below the root group) and kind of a
@@ -66,6 +67,11 @@ var GroupKinds = map[string]groupKind{
 	"noderings_group_membership":     {groupIAM, "GroupMembership"},
 	"noderings_secret":               {groupIAM, "Secret"},
 	"noderings_environment_variable": {groupIAM, "EnvironmentVariable"},
+
+	// Domain names. A Domain registers (buys) the name on create; deleting it
+	// turns auto-renew off and forgets the domain, it does not delete it.
+	"noderings_domain":         {groupRegistrar, "Domain"},
+	"noderings_domain_contact": {groupRegistrar, "DomainContact"},
 }
 
 // references lets a field point at another managed resource by name
