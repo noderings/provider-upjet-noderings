@@ -16,7 +16,6 @@ import (
 //	noderings_dns_record           <zone id>/<name>/<type>
 //	noderings_game_server_backup   <game server id>/<backup id>
 //	noderings_role_assignment      <principal kind>/<principal id>
-//	noderings_domain               the domain name (example.com)
 //	everything else                the NodeRings ID
 //
 // Only resources listed here are generated.
@@ -54,10 +53,6 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"noderings_group_membership":     config.IdentifierFromProvider,
 	"noderings_secret":               config.IdentifierFromProvider,
 	"noderings_environment_variable": config.IdentifierFromProvider,
-
-	// registrar
-	"noderings_domain":         config.IdentifierFromProvider,
-	"noderings_domain_contact": config.IdentifierFromProvider,
 }
 
 // ExternalNameConfigurations applies all external name configurations listed
