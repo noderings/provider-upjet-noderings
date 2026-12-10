@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/noderings/provider-upjet-noderings/compare/v0.2.1...v0.3.0) (2026-12-10)
+
+
+### Features
+
+* configure the domain registration resources ([#13](https://github.com/noderings/provider-upjet-noderings/issues/13)) ([cc61eb6](https://github.com/noderings/provider-upjet-noderings/commit/cc61eb64ca989fee02ec7e6c5eece02447cfd700))
+
 ## [0.2.1](https://github.com/noderings/provider-upjet-noderings/compare/v0.2.0...v0.2.1) (2026-11-27)
 
 
