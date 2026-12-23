@@ -48,7 +48,7 @@ NPROCS ?= 1
 GO_TEST_PARALLEL := $(shell echo $$(( $(NPROCS) / 2 )))
 
 GO_REQUIRED_VERSION ?= 1.26
-GOLANGCILINT_VERSION ?= 2.15.0
+GOLANGCILINT_VERSION ?= 2.16.0
 GO_STATIC_PACKAGES = $(GO_PROJECT)/cmd/provider $(GO_PROJECT)/cmd/generator
 GO_LDFLAGS += -X $(GO_PROJECT)/internal/version.Version=$(VERSION)
 GO_SUBDIRS += cmd internal apis
@@ -271,3 +271,20 @@ help-special: crossplane.help
 # TODO(negz): Update CI to use these targets.
 vendor: modules.download
 vendor.check: modules.check
+
+# ====================================================================================
+# Local gate
+
+# One command before pushing: lint with the pinned golangci-lint, check that
+# go.mod is tidy and run the unit tests. Needs the build submodule (`make submodules`).
+check: lint modules.check test
+
+# Rewrites hand-written Go files with gofmt and goimports. Generated zz_* files are skipped.
+fmt: $(GOLANGCILINT)
+	@$(GOLANGCILINT) fmt
+
+# Run once per clone: lint before every push.
+hooks:
+	@git config core.hooksPath .githooks
+
+.PHONY: check fmt hooks
